@@ -16,6 +16,8 @@ LINE = (
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 199 or "\n" in LINE or not LINE.strip():
+        raise ValueError("cat review must be one non-blank line of 1-199 characters")
     output = Path(os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt"))
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", encoding="utf-8", newline="") as handle:
